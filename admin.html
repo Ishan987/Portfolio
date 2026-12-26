@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Portfolio Manager</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div id="admin-auth-gate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark">JS</span>
+        <div>
+          <h1>Owner Access Only</h1>
+          <p class="admin-subtitle">Enter the owner passcode to open the Portfolio Admin Panel.</p>
+        </div>
+      </div>
+
+      <form id="auth-login-form" class="auth-form">
+        <div class="field">
+          <label for="auth-passcode-input">Owner Passcode</label>
+          <input id="auth-passcode-input" type="password" autocomplete="current-password" placeholder="Enter passcode" required />
+        </div>
+        <p id="auth-error" class="auth-error hidden" role="alert"></p>
+        <button type="submit" class="btn btn-primary auth-submit">Unlock Admin Panel</button>
+      </form>
+
+      <div class="auth-footer-note">
+        <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-app" class="admin-app hidden">
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="admin-brand">
+          <span class="brand-mark">JS</span>
+          <div>
+            <h1>Portfolio Admin Panel</h1>
+            <p class="admin-subtitle">Edit home &amp; page settings, add certifications, and export updated code</p>
+          </div>
+        </div>
+
+        <div class="admin-top-actions">
+          <span id="save-status" class="status-pill">Loaded Default Code</span>
+          <button type="button" id="btn-save-preview" class="btn btn-primary">Save Preview</button>
+          <button type="button" id="btn-download-data" class="btn btn-secondary">Download portfolio-data.js</button>
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View Portfolio &rarr;</a>
+          <button type="button" id="btn-lock-admin" class="btn btn-outline">Lock</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+    <aside class="admin-sidebar" aria-label="Admin sections">
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button type="button" class="sidebar-tab active" data-tab="home">Home &amp; Hero</button>
+        <button type="button" class="sidebar-tab" data-tab="about">About Page</button>
+        <button type="button" class="sidebar-tab" data-tab="experience">Experience Page</button>
+        <button type="button" class="sidebar-tab" data-tab="projects">Projects Page</button>
+        <button type="button" class="sidebar-tab" data-tab="skills">Skills Page</button>
+        <button type="button" class="sidebar-tab" data-tab="education">Education Page</button>
+        <button type="button" class="sidebar-tab" data-tab="certifications">Certifications &amp; Achievements</button>
+        <button type="button" class="sidebar-tab" data-tab="contact">Contact Page</button>
+        <button type="button" class="sidebar-tab" data-tab="publish">Publish &amp; Export Code</button>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <!-- Home & General Settings -->
+      <section class="admin-panel active" data-panel="home">
+        <div class="panel-header">
+          <h2>Home Page &amp; General Settings</h2>
+          <p>Configure your header brand, hero banner, profile photo, snapshot card, and section visibility.</p>
+        </div>
+
+        <div class="admin-card">
+          <h3>Site Identity &amp; Footer</h3>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="site-brand-mark">Brand Monogram</label>
+              <input id="site-brand-mark" type="text" data-bind="site.brandMark" />
+            </div>
+            <div class="field">
+              <label for="site-brand-name">Brand Name</label>
+              <input id="site-brand-name" type="text" data-bind="site.brandName" />
+            </div>
+            <div class="field">
+              <label for="site-home-title">Home Browser Title</label>
+              <input id="site-home-title" type="text" data-bind="site.homeTitle" />
+            </div>
+            <div class="field">
+              <label for="site-footer-text">Footer Copyright Text</label>
+              <input id="site-footer-text" type="text" data-bind="site.footerText" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Hero Section</h3>
+          <div class="hero-photo-editor">
+            <img id="hero-photo-preview" src="assets/profile-photo.jpg" alt="Profile preview" class="photo-preview-circle" />
+            <div class="hero-photo-controls">
+              <div class="field">
+                <label for="hero-photo-path">Photo Path or Data URL</label>
+                <input id="hero-photo-path" type="text" data-bind="home.hero.photo" />
+              </div>
+              <div class="upload-row">
+                <label class="btn btn-outline btn-sm upload-label">
+                  Upload New Photo
+                  <input id="hero-photo-upload" type="file" accept="image/*" hidden />
+                </label>
+                <span class="help-text">Or keep <code>assets/profile-photo.jpg</code></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="hero-role-pill">Role Pill</label>
+              <input id="hero-role-pill" type="text" data-bind="home.hero.rolePill" />
+            </div>
+            <div class="field">
+              <label for="hero-name">Full Name</label>
+              <input id="hero-name" type="text" data-bind="home.hero.name" />
+            </div>
+            <div class="field">
+              <label for="hero-contact-label">Primary Button Label</label>
+              <input id="hero-contact-label" type="text" data-bind="home.hero.contactBtnLabel" />
+            </div>
+            <div class="field">
+              <label for="hero-linkedin">LinkedIn URL</label>
+              <input id="hero-linkedin" type="url" data-bind="home.hero.linkedinUrl" />
+            </div>
+            <div class="field field-full">
+              <label for="hero-github">Hero GitHub URL</label>
+              <input id="hero-github" type="url" data-bind="home.hero.githubUrl" />
+            </div>
+            <div class="field field-full">
+              <label for="hero-summary">Hero Summary</label>
+              <textarea id="hero-summary" rows="3" data-bind="home.hero.summary"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-top-row">
+            <div>
+              <h3>Profile Snapshot Card</h3>
+              <p class="help-text">Quick summary rows displayed on the right side of the Hero.</p>
+            </div>
+            <button type="button" id="btn-add-snapshot" class="btn btn-outline btn-sm">+ Add Row</button>
+          </div>
+          <div class="field" style="margin-bottom: 14px;">
+            <label for="snapshot-header">Snapshot Card Title</label>
+            <input id="snapshot-header" type="text" data-bind="home.snapshot.header" />
+          </div>
+          <div id="snapshot-items-list" class="repeater-list"></div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Home Page Section Visibility</h3>
+          <p class="help-text" style="margin-bottom: 14px;">Choose which sections appear on the main Home page (`index.html`). Standalone pages always remain accessible.</p>
+          <div class="toggle-grid">
+            <label class="toggle-item"><input type="checkbox" data-bind-bool="home.sectionsVisible.about" /> Show About Section</label>
+            <label class="toggle-item"><input type="checkbox" data-bind-bool="home.sectionsVisible.experience" /> Show Experience Section</label>
+            <label class="toggle-item"><input type="checkbox" data-bind-bool="home.sectionsVisible.projects" /> Show Projects Section</label>
+            <label class="toggle-item"><input type="checkbox" data-bind-bool="home.sectionsVisible.skills" /> Show Skills Section</label>
+            <label class="toggle-item"><input type="checkbox" data-bind-bool="home.sectionsVisible.education" /> Show Education Section</label>
+            <label class="toggle-item"><input type="checkbox" data-bind-bool="home.sectionsVisible.certifications" /> Show Certifications &amp; Achievements (when added)</label>
+            <label class="toggle-item"><input type="checkbox" data-bind-bool="home.sectionsVisible.contact" /> Show Contact Section</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Page Settings -->
+      <section class="admin-panel" data-panel="about">
+        <div class="panel-header">
+          <h2>About Page Settings</h2>
+          <p>Edit the About Me bio paragraphs and competency pillars shown on both Home and `about.html`.</p>
+        </div>
+
+        <div class="admin-card">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="about-kicker">Section Kicker</label>
+              <input id="about-kicker" type="text" data-bind="about.kicker" />
+            </div>
+            <div class="field">
+              <label for="about-title">Section Title</label>
+              <input id="about-title" type="text" data-bind="about.title" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-top-row">
+            <h3>Bio Paragraphs</h3>
+            <button type="button" id="btn-add-paragraph" class="btn btn-outline btn-sm">+ Add Paragraph</button>
+          </div>
+          <div id="about-paragraphs-list" class="repeater-list"></div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-top-row">
+            <h3>Focus Pillars</h3>
+            <button type="button" id="btn-add-pillar" class="btn btn-outline btn-sm">+ Add Pillar</button>
+          </div>
+          <div id="about-pillars-list" class="repeater-list"></div>
+        </div>
+      </section>
+
+      <!-- Experience Page Settings -->
+      <section class="admin-panel" data-panel="experience">
+        <div class="panel-header">
+          <h2>Experience Page Settings</h2>
+          <p>Manage your work experience entries and responsibilities shown on Home and `experience.html`.</p>
+        </div>
+
+        <div class="admin-card">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="exp-kicker">Section Kicker</label>
+              <input id="exp-kicker" type="text" data-bind="experience.kicker" />
+            </div>
+            <div class="field">
+              <label for="exp-title">Section Title</label>
+              <input id="exp-title" type="text" data-bind="experience.title" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-top-row">
+            <h3>Work Experience Entries</h3>
+            <button type="button" id="btn-add-experience" class="btn btn-outline btn-sm">+ Add Experience</button>
+          </div>
+          <div id="experience-items-list" class="repeater-list"></div>
+        </div>
+      </section>
+
+      <!-- Projects Page Settings -->
+      <section class="admin-panel" data-panel="projects">
+        <div class="panel-header">
+          <h2>Projects Page Settings</h2>
+          <p>Add, edit, or remove academic and professional projects shown on Home and `projects.html`.</p>
+        </div>
+
+        <div class="admin-card">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="proj-kicker">Section Kicker</label>
+              <input id="proj-kicker" type="text" data-bind="projects.kicker" />
+            </div>
+            <div class="field">
+              <label for="proj-title">Section Title</label>
+              <input id="proj-title" type="text" data-bind="projects.title" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-top-row">
+            <h3>Project Cards</h3>
+            <button type="button" id="btn-add-project" class="btn btn-outline btn-sm">+ Add Project</button>
+          </div>
+          <div id="project-items-list" class="repeater-list"></div>
+        </div>
+      </section>
+
+      <!-- Skills Page Settings -->
+      <section class="admin-panel" data-panel="skills">
+        <div class="panel-header">
+          <h2>Skills Page Settings</h2>
+          <p>Organize your skill categories and skill tags shown on Home and `skills.html`.</p>
+        </div>
+
+        <div class="admin-card">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="skills-kicker">Section Kicker</label>
+              <input id="skills-kicker" type="text" data-bind="skills.kicker" />
+            </div>
+            <div class="field">
+              <label for="skills-title">Section Title</label>
+              <input id="skills-title" type="text" data-bind="skills.title" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-top-row">
+            <h3>Skill Categories</h3>
+            <button type="button" id="btn-add-skill-cat" class="btn btn-outline btn-sm">+ Add Category</button>
+          </div>
+          <div id="skill-categories-list" class="repeater-list"></div>
+        </div>
+      </section>
+
+      <!-- Education Page Settings -->
+      <section class="admin-panel" data-panel="education">
+        <div class="panel-header">
+          <h2>Education Page Settings</h2>
+          <p>Update degrees, boards, years, and grades shown on Home and `education.html`.</p>
+        </div>
+
+        <div class="admin-card">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="edu-kicker">Section Kicker</label>
+              <input id="edu-kicker" type="text" data-bind="education.kicker" />
+            </div>
+            <div class="field">
+              <label for="edu-title">Section Title</label>
+              <input id="edu-title" type="text" data-bind="education.title" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-top-row">
+            <h3>Education Cards</h3>
+            <button type="button" id="btn-add-education" class="btn btn-outline btn-sm">+ Add Education</button>
+          </div>
+          <div id="education-items-list" class="repeater-list"></div>
+        </div>
+      </section>
+
+      <!-- Certifications & Achievements -->
+      <section class="admin-panel" data-panel="certifications">
+        <div class="panel-header">
+          <h2>Certifications &amp; Other Achievements</h2>
+          <p>Add certifications, licenses, awards, hackathons, or honors. Once added, they appear on `certifications.html` and automatically show on Home.</p>
+        </div>
+
+        <div class="admin-card">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="cert-kicker">Section Kicker</label>
+              <input id="cert-kicker" type="text" data-bind="certifications.kicker" />
+            </div>
+            <div class="field">
+              <label for="cert-title">Main Section Title</label>
+              <input id="cert-title" type="text" data-bind="certifications.title" />
+            </div>
+            <div class="field">
+              <label for="cert-sub-1">Certifications Subheading</label>
+              <input id="cert-sub-1" type="text" data-bind="certifications.certsHeading" />
+            </div>
+            <div class="field">
+              <label for="cert-sub-2">Achievements Subheading</label>
+              <input id="cert-sub-2" type="text" data-bind="certifications.achievementsHeading" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-top-row">
+            <div>
+              <h3>Certifications</h3>
+              <p class="help-text">Add professional certifications, courses, or verified credentials.</p>
+            </div>
+            <button type="button" id="btn-add-cert" class="btn btn-primary btn-sm">+ Add Certification</button>
+          </div>
+          <div id="certifications-list" class="repeater-list"></div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-top-row">
+            <div>
+              <h3>Other Achievements</h3>
+              <p class="help-text">Add awards, honors, competitions, workshops, or publications.</p>
+            </div>
+            <button type="button" id="btn-add-achievement" class="btn btn-primary btn-sm">+ Add Achievement</button>
+          </div>
+          <div id="achievements-list" class="repeater-list"></div>
+        </div>
+      </section>
+
+      <!-- Contact Page Settings -->
+      <section class="admin-panel" data-panel="contact">
+        <div class="panel-header">
+          <h2>Contact Page Settings</h2>
+          <p>Update contact details shown in the Contact banner and `contact.html`.</p>
+        </div>
+
+        <div class="admin-card">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="contact-kicker">Kicker</label>
+              <input id="contact-kicker" type="text" data-bind="contact.kicker" />
+            </div>
+            <div class="field">
+              <label for="contact-heading">Heading</label>
+              <input id="contact-heading" type="text" data-bind="contact.heading" />
+            </div>
+            <div class="field field-full">
+              <label for="contact-desc">Description</label>
+              <textarea id="contact-desc" rows="2" data-bind="contact.description"></textarea>
+            </div>
+            <div class="field">
+              <label for="contact-email">Email Address</label>
+              <input id="contact-email" type="email" data-bind="contact.email" />
+            </div>
+            <div class="field">
+              <label for="contact-phone-display">Phone Display Text</label>
+              <input id="contact-phone-display" type="text" data-bind="contact.phoneDisplay" />
+            </div>
+            <div class="field">
+              <label for="contact-phone-href">Phone Link (`tel:...`)</label>
+              <input id="contact-phone-href" type="text" data-bind="contact.phoneHref" />
+            </div>
+            <div class="field">
+              <label for="contact-li-display">LinkedIn Display Text</label>
+              <input id="contact-li-display" type="text" data-bind="contact.linkedinDisplay" />
+            </div>
+            <div class="field">
+              <label for="contact-li-url">LinkedIn URL</label>
+              <input id="contact-li-url" type="url" data-bind="contact.linkedinUrl" />
+            </div>
+            <div class="field">
+              <label for="contact-gh-display">GitHub Display Text</label>
+              <input id="contact-gh-display" type="text" data-bind="contact.githubDisplay" />
+            </div>
+            <div class="field field-full">
+              <label for="contact-gh-url">GitHub URL</label>
+              <input id="contact-gh-url" type="url" data-bind="contact.githubUrl" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Publish & Export Code -->
+      <section class="admin-panel" data-panel="publish">
+        <div class="panel-header">
+          <h2>Publish &amp; Export Code</h2>
+          <p>Preview edits in your browser or export the updated <code>portfolio-data.js</code> file to update the default site code on Vercel.</p>
+        </div>
+
+        <div class="admin-card info-callout">
+          <h3>How Saving Works</h3>
+          <ol class="publish-steps">
+            <li><strong>Save Preview:</strong> Stores your edits in this browser's <code>localStorage</code> so you can test changes live on Home and all subpages right away.</li>
+            <li><strong>Make Permanent for Vercel / Everyone:</strong> Click <strong>Download portfolio-data.js</strong>, replace the <code>portfolio-data.js</code> file inside your project folder, and push to GitHub/Vercel.</li>
+          </ol>
+          <div class="publish-actions">
+            <button type="button" id="btn-download-data-2" class="btn btn-primary">Download portfolio-data.js</button>
+            <button type="button" id="btn-copy-code" class="btn btn-secondary">Copy Code</button>
+            <button type="button" id="btn-export-json" class="btn btn-outline">Export JSON Backup</button>
+            <label class="btn btn-outline upload-label">
+              Import JSON Backup
+              <input id="import-json-input" type="file" accept="application/json,.json" hidden />
+            </label>
+            <button type="button" id="btn-reset-defaults" class="btn btn-danger">Reset to Default Code</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Owner Passcode Security</h3>
+          <p class="help-text" style="margin-bottom: 12px;">Change the owner passcode used to unlock this Admin Panel. Click <strong>Save Preview</strong> and <strong>Download portfolio-data.js</strong> to make the new passcode permanent on Vercel.</p>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="new-passcode-input">New Passcode (min 6 characters)</label>
+              <input id="new-passcode-input" type="password" autocomplete="new-password" placeholder="Enter new passcode" />
+            </div>
+            <div class="field">
+              <label for="confirm-passcode-input">Confirm New Passcode</label>
+              <input id="confirm-passcode-input" type="password" autocomplete="new-password" placeholder="Confirm new passcode" />
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <button type="button" id="btn-update-passcode" class="btn btn-secondary btn-sm">Update Owner Passcode</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Generated <code>portfolio-data.js</code> Preview</h3>
+          <textarea id="generated-code-preview" class="code-preview" rows="16" readonly></textarea>
+        </div>
+      </section>
+    </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="portfolio-data.js"></script>
+  <script src="portfolio-render.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

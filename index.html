@@ -28,6 +28,7 @@
         <a href="projects.html" target="_blank" rel="noopener noreferrer">Project</a>
         <a href="skills.html" target="_blank" rel="noopener noreferrer">Skills</a>
         <a href="education.html" target="_blank" rel="noopener noreferrer">Education</a>
+        <a href="certifications.html" target="_blank" rel="noopener noreferrer">Certifications</a>
         <a href="contact.html" target="_blank" rel="noopener noreferrer" class="nav-cta">Contact</a>
       </nav>
     </div>
@@ -35,7 +36,7 @@
 
   <main id="top">
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero" data-render="hero">
       <div class="container hero-grid">
         <div class="hero-photo-col">
           <div class="passport-photo-wrap">
@@ -98,7 +99,7 @@
     </section>
 
     <!-- About & Focus Areas -->
-    <section id="about" class="section section-alt">
+    <section id="about" class="section section-alt" data-render="about">
       <div class="container">
         <div class="section-heading">
           <span class="section-kicker">Overview</span>
@@ -143,7 +144,7 @@
     </section>
 
     <!-- Work Experience -->
-    <section id="experience" class="section">
+    <section id="experience" class="section" data-render="experience">
       <div class="container">
         <div class="section-heading">
           <span class="section-kicker">Career</span>
@@ -184,7 +185,7 @@
     </section>
 
     <!-- Academic Project -->
-    <section id="projects" class="section section-alt">
+    <section id="projects" class="section section-alt" data-render="projects">
       <div class="container">
         <div class="section-heading">
           <span class="section-kicker">Research &amp; Engineering</span>
@@ -244,7 +245,7 @@
     </section>
 
     <!-- Skills -->
-    <section id="skills" class="section">
+    <section id="skills" class="section" data-render="skills">
       <div class="container">
         <div class="section-heading">
           <span class="section-kicker">Capabilities</span>
@@ -335,7 +336,7 @@
     </section>
 
     <!-- Education -->
-    <section id="education" class="section section-alt">
+    <section id="education" class="section section-alt" data-render="education">
       <div class="container">
         <div class="section-heading">
           <span class="section-kicker">Academic Background</span>
@@ -373,8 +374,11 @@
       </div>
     </section>
 
+    <!-- Certifications & Achievements -->
+    <section id="certifications" class="section" data-render="certifications" style="display: none;"></section>
+
     <!-- Contact -->
-    <section id="contact" class="section">
+    <section id="contact" class="section" data-render="contact">
       <div class="container">
         <div class="contact-banner">
           <div class="contact-banner-intro">
@@ -422,11 +426,15 @@
 
   <footer class="site-footer">
     <div class="container footer-content">
-      <p>&copy; 2026 Jugraj Singh. All rights reserved.</p>
-      <a href="#top" class="back-to-top">Back to top &uarr;</a>
+      <p data-footer-text>&copy; 2026 Jugraj Singh. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#top" class="back-to-top">Back to top &uarr;</a>
+      </div>
     </div>
   </footer>
 
+  <script src="portfolio-data.js"></script>
+  <script src="portfolio-render.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

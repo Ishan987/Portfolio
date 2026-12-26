@@ -15,23 +15,4 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
-
-  // Copy-to-clipboard for email
-  document.querySelectorAll(".copy-btn").forEach((button) => {
-    button.addEventListener("click", async () => {
-      const value = button.getAttribute("data-copy");
-      if (!value) return;
-
-      try {
-        await navigator.clipboard.writeText(value);
-        const originalText = button.textContent;
-        button.textContent = "Copied";
-        setTimeout(() => {
-          button.textContent = originalText;
-        }, 1500);
-      } catch {
-        button.textContent = "Failed";
-      }
-    });
-  });
 });

@@ -28,53 +28,19 @@
         <a href="projects.html" target="_blank" rel="noopener noreferrer">Project</a>
         <a href="skills.html" target="_blank" rel="noopener noreferrer">Skills</a>
         <a href="education.html" target="_blank" rel="noopener noreferrer">Education</a>
+        <a href="certifications.html" target="_blank" rel="noopener noreferrer">Certifications</a>
         <a href="contact.html" target="_blank" rel="noopener noreferrer" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="subpage-section">
+    <section class="subpage-section" data-render="about">
       <div class="container">
         <a href="index.html" class="back-home-link">&larr; Full Portfolio</a>
         <div class="section-heading">
           <span class="section-kicker">Overview</span>
           <h1 class="section-title">About Me</h1>
-        </div>
-
-        <div class="about-grid">
-          <div class="card about-card">
-            <p>
-              I am a Computational Statistics and Data Analytics graduate currently working as a
-              <strong>Data Analyst</strong> at <strong>Knack RCM</strong>.
-              My day-to-day work spans querying and transforming large-scale structured datasets in SQL and Snowflake,
-              uncovering trends and anomalies through Python-based exploratory data analysis, automating recurring
-              reporting workflows, and delivering executive-ready dashboards in Power BI and Domo.
-            </p>
-            <p>
-              Beyond business intelligence, I have hands-on research experience in machine learning and deep learning,
-              building and evaluating convolutional neural network architectures for medical image classification.
-            </p>
-          </div>
-
-          <div class="pillars-grid">
-            <div class="pillar-card">
-              <h3>Data Extraction &amp; ETL</h3>
-              <p>Large-scale querying, validation, cleaning, and transformation with SQL, Snowflake, and DBMS.</p>
-            </div>
-            <div class="pillar-card">
-              <h3>BI &amp; Executive Reporting</h3>
-              <p>Interactive KPI dashboards and automated reporting in Power BI (DAX), Domo, and Advanced Excel.</p>
-            </div>
-            <div class="pillar-card">
-              <h3>Statistical &amp; EDA Analysis</h3>
-              <p>Trend identification, anomaly detection, and regression modelling using Python (Pandas, NumPy).</p>
-            </div>
-            <div class="pillar-card">
-              <h3>ML &amp; Deep Learning</h3>
-              <p>Classification, model evaluation, and CNN pipelines with TensorFlow, Keras, and Colab.</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -82,11 +48,15 @@
 
   <footer class="site-footer">
     <div class="container footer-content">
-      <p>&copy; 2026 Jugraj Singh. All rights reserved.</p>
-      <a href="index.html" class="back-to-top">Full Portfolio</a>
+      <p data-footer-text>&copy; 2026 Jugraj Singh. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html" class="back-to-top">Full Portfolio</a>
+      </div>
     </div>
   </footer>
 
+  <script src="portfolio-data.js"></script>
+  <script src="portfolio-render.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
